@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Lexicon — экономика по-английски</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07070c;--ink:#F2F1FA;--mut:#9A98B5;--glass:rgba(255,255,255,.06);--glass2:rgba(255,255,255,.1);--line:rgba(255,255,255,.13);--a:#8B6CFF;--b:#35E0FF;--c:#C6FF3D;--again:#FF5C7A;--hard:#FFB84D;--good:#38E8A5;--easy:#35C8FF;--on:#0a0a12;--shadow:0 30px 80px -30px rgba(139,108,255,.55);color-scheme:dark}
+:root[data-theme=light]{--bg:#F3F1EC;--ink:#17142B;--mut:#6B6884;--glass:rgba(255,255,255,.72);--glass2:rgba(255,255,255,.95);--line:rgba(23,20,43,.13);--a:#5B3DF5;--b:#0A8FB8;--c:#3F8F00;--again:#D9304F;--hard:#B8730A;--good:#0B9A66;--easy:#0A7FB8;--on:#fff;--shadow:0 30px 70px -35px rgba(91,61,245,.45);color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:500 16px/1.5 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;overflow-x:hidden;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+button,input,select{font:inherit;color:inherit}
+.blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.5;z-index:0;pointer-events:none;animation:drift 22s ease-in-out infinite alternate}
+.b1{width:46vmax;height:46vmax;background:var(--a);top:-18vmax;left:-14vmax}
+.b2{width:38vmax;height:38vmax;background:var(--b);bottom:-16vmax;right:-12vmax;animation-delay:-8s;opacity:.34}
+.b3{width:26vmax;height:26vmax;background:var(--c);top:42%;left:55%;animation-delay:-14s;opacity:.12}
+:root[data-theme=light] .blob{opacity:.22}
+@keyframes drift{to{transform:translate(6vmax,5vmax) scale(1.15)}}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.07;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.wrap{position:relative;z-index:2;max-width:700px;margin:0 auto;padding:18px 18px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:22px}
+.logo{font:700 15px Unbounded,sans-serif;letter-spacing:.04em;display:flex;align-items:center;gap:9px}
+.logo i{width:14px;height:14px;border-radius:5px;background:conic-gradient(from 200deg,var(--a),var(--b),var(--c),var(--a));display:block;transform:rotate(20deg)}
+.nav{display:flex;gap:4px;padding:4px;background:var(--glass);border:1px solid var(--line);border-radius:999px;backdrop-filter:blur(14px)}
+.nav button,.ic{border:0;background:none;padding:7px 15px;border-radius:999px;cursor:pointer;color:var(--mut);font-weight:700;font-size:14px}
+.nav button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.ic{border:1px solid var(--line);background:var(--glass);width:38px;height:38px;padding:0;display:grid;place-items:center;font-size:16px;color:var(--ink)}
+.eyebrow{font:700 12px Unbounded,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--c);margin:0 0 10px}
+h1{font:700 clamp(34px,9vw,56px)/1.02 Unbounded,sans-serif;margin:0 0 22px;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(95deg,var(--c),var(--b) 45%,var(--a));-webkit-background-clip:text;background-clip:text;color:transparent}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:18px}
+.stack>*+*{margin-top:12px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:left}
+.nums b{display:block;font:700 clamp(30px,8vw,44px)/1 Unbounded,sans-serif;letter-spacing:-.03em}
+.nums div:nth-child(3) b{color:var(--c)}
+.nums span{font-size:13px;color:var(--mut)}
+.go{width:100%;border:0;border-radius:18px;padding:17px;font:700 16px Unbounded,sans-serif;cursor:pointer;color:var(--on);background:linear-gradient(95deg,var(--c),var(--b));box-shadow:0 12px 40px -12px var(--b);transition:transform .15s}
+.go:hover{transform:translateY(-2px)}.go:active{transform:scale(.98)}
+.go[disabled]{background:var(--glass2);color:var(--mut);box-shadow:none;cursor:default;transform:none}
+.lbl{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.in{background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);color-scheme:inherit}
+.hint{font-size:14px;color:var(--mut);margin:10px 0 0}
+.hint b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:13px;font-weight:700;padding:4px 11px;border-radius:999px;background:var(--glass2);border:1px solid var(--line)}
+.seg{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--glass2);gap:2px}
+.seg i{display:block;transition:width .6s}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:10px}
+.legend s{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;text-decoration:none}
+.btn{border:1px solid var(--line);background:var(--glass);border-radius:12px;padding:9px 15px;cursor:pointer;font-weight:700;font-size:14px}
+.btn:hover{border-color:var(--ink)}.btn.w{color:var(--again);border-color:var(--again)}
+/* session */
+.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;color:var(--mut);margin-bottom:10px}
+.tag{padding:4px 11px;border-radius:99px;background:var(--glass2);border:1px solid var(--line);color:var(--ink)}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:16px}
+.dot{width:12px;height:12px;border-radius:4px;background:var(--glass2);border:1px solid var(--line);transition:.3s}
+.dot.l{background:var(--hard);border-color:transparent}.dot.d{background:var(--good);border-color:transparent}
+.dot.now{outline:2px solid var(--ink);outline-offset:2px;transform:scale(1.15)}
+.card{perspective:1600px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.inner{display:grid;transition:transform .65s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;min-height:380px;border-radius:28px;padding:22px;display:flex;flex-direction:column;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--glass2),var(--glass));border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:blur(20px)}
+.face::before{content:"";position:absolute;width:260px;height:260px;right:-90px;top:-90px;border-radius:50%;background:radial-gradient(var(--a),transparent 65%);opacity:.35;pointer-events:none}
+.back{transform:rotateY(180deg)}.back::before{background:radial-gradient(var(--c),transparent 65%);left:-90px;right:auto;top:auto;bottom:-90px;opacity:.22}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;position:relative}
+.front .mid{align-items:center;text-align:center}
+.word{font:700 clamp(32px,10vw,56px)/1.05 Unbounded,sans-serif;letter-spacing:-.03em;overflow-wrap:anywhere;background:linear-gradient(100deg,var(--ink) 30%,var(--b) 70%,var(--a));-webkit-background-clip:text;background-clip:text;color:transparent}
+.say{border:1px solid var(--line);background:var(--glass);border-radius:99px;padding:7px 16px;cursor:pointer;font-size:14px;font-weight:700;color:var(--mut)}
+.say:hover{color:var(--ink);border-color:var(--ink)}
+.tap{text-align:center;color:var(--mut);font-size:13px;position:relative}
+.sm{font:700 13px Unbounded,sans-serif;color:var(--mut);position:relative}
+.ru{font:700 clamp(24px,7vw,34px)/1.15 Unbounded,sans-serif;color:var(--c)}
+.def{margin:0;font-size:17px}
+.ex{margin:0;color:var(--mut);font-style:italic;border-left:3px solid var(--a);padding-left:14px}
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.grades button{background:var(--glass);border:1px solid var(--line);border-bottom:4px solid var(--k);border-radius:16px;padding:12px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:800;backdrop-filter:blur(14px);transition:transform .12s,background .2s}
+.grades button:hover{background:var(--glass2);transform:translateY(-2px)}
+.grades small{font-size:11.5px;font-weight:600;color:var(--mut)}
+.g0{--k:var(--again)}.g1{--k:var(--hard)}.g2{--k:var(--good)}.g3{--k:var(--easy)}
+.keys{text-align:center;font-size:12.5px;color:var(--mut);margin-top:10px}
+.center{text-align:center}
+.center h2{font:700 28px/1.15 Unbounded,sans-serif;margin:6px 0 10px}
+.list details{background:var(--glass);border:1px solid var(--line);border-radius:16px;margin-bottom:8px;backdrop-filter:blur(12px)}
+.list summary{list-style:none;cursor:pointer;padding:12px 16px;display:grid;grid-template-columns:1fr auto;gap:2px 10px}
+.list summary::-webkit-details-marker{display:none}
+.list summary b{font-family:Unbounded,sans-serif;font-size:15px}
+.list summary em{font-style:normal;font-size:12.5px;color:var(--mut);text-align:right}
+.list summary span{grid-column:1/-1;color:var(--mut);font-size:14px}
+.more{padding:0 16px 14px;display:grid;gap:8px;font-size:15px}
+.search{width:100%;margin-bottom:12px;padding:13px 16px;border-radius:16px}
+:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+@media (max-width:420px){.grades{grid-template-columns:repeat(2,1fr)}.face{min-height:340px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grain"></div>
+<div class="wrap">
+<header><div class="logo"><i></i>LEXICON</div>
+<div class="nav" role="tablist"><button role="tab" data-act="tab" data-v="home">Сегодня</button><button role="tab" data-act="tab" data-v="words">Слова</button></div>
+<button class="ic" data-act="theme" aria-label="Сменить тему">◐</button></header>
+<main id="app"></main>
+</div>
+<script>
+const CARDS=[[1,"связка; пакет услуг","Bundle","A group of related goods or financial services offered together.","Banks may sell a bundle of current account, payment and investment services."],[2,"капитал","Capital","Financial or physical wealth used by a firm or investor to produce goods or services or generate income.","A firm invested capital in new production equipment."],[3,"спрос","Demand","The quantity of a good or service that consumers are willing and able to buy at a price.","Higher income increases demand."],[4,"фьючерсы","Futures","Contracts to buy or sell an asset at a set future price.","He used futures to hedge prices."],[5,"индекс","Index","An indicator tracking changes in prices, markets or the economy.","The consumer price index measures inflation."],[6,"финансовый инструмент","Instrument","A financial contract used to trade or invest.","A government bond is a safe financial instrument."],[7,"процент; проценты","Interest","Money paid for using borrowed money.","He pays interest on his bank loan."],[8,"ценные бумаги","Securities","Tradable financial assets.","The bank buys government securities."],[9,"государственные облигации Великобритании","Gilt","A bond issued by the UK government.","Investors buy gilts to save money."],[10,"акции","Shares","Parts of ownership in a company.","I bought shares of Apple."],[11,"полезность","Utility","The satisfaction a person gets from consuming a good.","Food has high utility when you are hungry."],[12,"доходность; доход","Return","The profit made on an investment.","The stock gave a 10% annual return."],[13,"эффект акселератора","Accelerator","A concept showing how demand growth leads to higher investment.","Higher sales triggered the accelerator effect."],[14,"кривая","Curve","A line on a chart showing the link between two variables.","The demand curve goes down as prices rise."],[15,"располагаемый (доход)","Disposable","Income left after paying taxes.","My disposable income is used for shopping."],[16,"эластичность","Elasticity","How strongly demand or supply changes when price changes.","Price elasticity shows consumer reaction."],[17,"потолок цены","Ceiling","The maximum legal price for a good or service.","The rent ceiling stopped price increases."],[18,"количественный анализ","Quantitative analysis","Using numbers and maths to study the economy.","Economists use quantitative analysis for statistics."],[19,"инвестиция","Investment","Spending money on assets to get future profit.","Buying new factories is a good investment."],[20,"товарное сырьё; биржевые товары","Commodities","Basic raw goods like oil or wheat.","Oil and coffee are traded as commodities."],[21,"предложение","Supply","How much sellers are ready to sell at a price.","Bad weather reduced the supply of apples."],[22,"спрос и предложение","Supply and demand","The main market forces that set prices.","Supply and demand determine market prices."],[23,"собственный капитал; доля в капитале","Equity","The company value left after paying all debts.","Owners increased their equity in the business."],[24,"инфляция","Inflation","A continuous rise in overall prices over time.","High inflation makes goods more expensive."],[25,"дефляция","Deflation","A continuous fall in overall prices.","Deflation slows down business growth."],[26,"рецессия","Recession","A major drop in economic activity.","Many people lose jobs during a recession."],[27,"причина и следствие","Cause and effect","A relationship where one action causes another result.","Price increase is the cause; demand drop is the effect."],[28,"регулирование","Regulation","Rules made by government to control business.","Bank regulation prevents financial crises."],[29,"коэффициент достаточности капитала","Capital ratio","The share of a bank’s capital compared to its risks.","A high capital ratio protects the bank."],[30,"мошенничество","Fraud","Deceiving people to steal money.","Stealing credit card data is fraud."],[31,"подоходный налог","Income tax","A tax paid on the money you earn.","Everyone must pay income tax every month."],[32,"пошлина","Duty","A tax on imported or exported goods.","You must pay a duty on imported cars."],[33,"выручка","Revenue","Total money received from selling goods.","High sales brought large revenue to the shop."],[34,"прибыль","Profit","Money left after paying all costs.","The shop made a good profit this month."],[35,"убыток","Loss","Money lost when costs are higher than revenue.","High costs resulted in a financial loss."],[36,"ВВП","GDP","Total value of all goods produced in a country.","Economic growth increases the country’s GDP."],[37,"выгода; преимущество","Benefit","A good or helpful result; it gives an economic advantage to a consumer or a business.","The main benefit of lower interest rates may be increased investment."],[38,"потребитель","Consumer","An individual or household that buys and uses products.","The consumer wants cheap and good products."],[39,"занятость; трудоустройство","Employment","Having a paid job or using labour in production.","The factory provides employment for the town."],[40,"предприятие","Enterprise","A business or company.","The government introduced a programme to support small enterprise."],[41,"предприниматель","Entrepreneur","A person who starts and develops a new business.","An entrepreneur takes risks to make money."],[42,"расходы","Expenditure","The total amount of money spent on goods, services or investments.","Government expenditure on infrastructure can stimulate economic growth."],[43,"страхование","Insurance","Protection against losing money in case of an accident.","You must buy car insurance."],[44,"выпускать; эмитировать","Issue (verb)","To make shares or money officially available.","They issue new shares."],[45,"вопрос; проблема","Issue (noun)","An important economic problem.","Inflation is a major economic issue right now."],[46,"финансовый рычаг; заёмное финансирование","Leverage","Using borrowed money to make more profit.","The firm used leverage to buy the building."],[47,"кредитная ставка","Lending rate","The percentage you pay to borrow money.","A low lending rate makes loans cheaper."],[48,"обязательства; долги","Liabilities","Money that a person or company owes.","The company has too many liabilities."],[49,"доступность","Availability","The availability that a product or service can be bought or used.","The availability of cheap food is important for families."],[50,"мощность; производственная способность","Capacity","The amount a company can produce.","The factory has the capacity to make 1,000 cars a month."],[51,"взаимодополняющий","Complementary","Goods that are used together.","Cars and petrol are complementary goods."],[52,"сокращение; спад","Contraction","A fall in economic activity.","The country had a contraction in production last year."],[53,"конвертация; обмен валюты","Conversion","Changing money into another currency.","The conversion of dollars into euros costs money."],[54,"неравновесие","Disequilibrium","When supply and demand are not equal.","A shortage of goods can cause disequilibrium in the market."],[55,"понижение рейтинга","Downgrade","When a company gets a lower rating.","The agency gave the company a downgrade."],[56,"нисходящий; направленный вниз","Downward","Moving to a lower level.","There was a downward trend in prices."],[57,"эффективность","Efficiency","Doing work well without wasting money or time.","The new machines improved the factory’s efficiency."],[58,"экономический спад","Downturn","A period when the economy becomes weaker.","During the downturn, many shops sold less."],[59,"равновесие","Equilibrium","When supply and demand are equal.","The market is in equilibrium."],[60,"избыток; излишек","Excess","An amount that is more than needed.","The shop has an excess of winter clothes."],[61,"колебание","Fluctuation","A change in price or value.","There is a fluctuation in food prices."],[62,"предельная полезность; маржинальность","Marginality","The effect of one more unit.","Marginality helps a company decide whether to make one more product."],[63,"выпуск; объём производства","Output","The amount of goods a company makes.","The factory increased its output this year."],[64,"перевешивать; превосходить","Outweigh","To be more important than something else.","The benefits outweigh the costs."],[65,"аукцион","Auction","A sale where people offer different prices.","The company sold its old machines at an auction."],[66,"дефолт; невыполнение обязательств","Default","When a person or company cannot pay a debt.","The firm went into default after it missed several loan payments."],[67,"внутренняя сеть компании","Intranet","A private computer network inside a company.","Workers use the intranet to read company news."],[68,"отмывание денег","Laundering","Hiding where illegal money comes from.","The bank reported a suspicious transaction linked to money laundering."],[69,"бухгалтерская книга; реестр","Ledger","A book or file that records financial transactions.","The accountant entered the payment in the ledger."],[70,"достаток; благосостояние","Affluence","Having a lot of money and a good standard of living.","Affluence in the country increased as people earned more money."],[71,"облегчение долгового бремени","Debt relief","Reducing or cancelling money that a person or country owes.","The government asked for debt relief to reduce its payments."],[72,"деградация; ухудшение","Degradation","Damage that makes something worse.","Soil degradation can make farming more difficult."],[73,"разнообразие","Diversity","Having many different types of people or things.","The company values diversity and hires people with different skills."],[74,"эксплуатация","Exploitation","Using people or resources unfairly for profit.","The report showed the exploitation of workers in the factory."],[75,"невозобновляемый","Non-renewable","Resources that cannot be replaced quickly after we use them.","Oil is a non-renewable source of energy."],[76,"сырьё; исходные материалы","Raw materials","Basic materials used to make products.","The factory buys raw materials to make furniture."],[77,"передача работы на аутсорсинг","Outsourcing","Paying another company to do some work.","Outsourcing customer service helped the business save money."],[78,"получатель","Recipient","A person or organisation that receives something.","The recipient received the company’s payment yesterday."],[79,"партнёрство","Partnership","An agreement to work together in business.","The two firms started a partnership to sell their products."],[80,"возобновляемый","Renewable","Resources that can be replaced naturally.","Solar power is a renewable source of energy."],[81,"оценивать","Assess","To study something and decide how good it is.","The bank will assess the business before giving it a loan."],[82,"заёмщик","Borrower","A person or company that gets money and must pay it back.","The borrower must make a payment every month."],[83,"кредит","Credit","An arrangement that lets someone use money and pay it back later.","The shop offers credit to customers who buy expensive goods."],[84,"обязательство; обещание","Commitment","A promise to do something or pay for it.","The company made a commitment to its suppliers."],[85,"цикл","Cycle","A series of events that happens again and again.","The business cycle has periods of growth and decline."],[86,"результативность; эффективность","Effectiveness","Getting the result you want.","The new sales plan improved the effectiveness of the team."],[87,"грант; безвозмездная помощь","Grant","Money given for a purpose that usually does not have to be paid back.","The small business received a grant to buy new equipment."],[88,"дисбаланс","Imbalance","A situation that happens when two things are not equal.","A trade imbalance can happen when a country imports more than it exports."],[89,"ожидание","Expectation","An idea about what will happen in the future.","High expectations about sales encouraged the company to expand."],[90,"заём; кредит","Loan","Money that a person or company borrows and must repay.","The company used a loan to open a new shop."],[91,"накладные расходы","Overheads","The regular costs of running a business.","Rent and electricity are part of the shop’s overheads."],[92,"микрокредит","Microcredit","A small loan for people or small businesses.","Microcredit helped her start a small bakery."],[93,"результаты деятельности; производительность","Performance","How well a person or business does its work.","The manager checks the company’s performance every month."],[94,"помещение; объект недвижимости","Premises","Buildings or rooms used by a business.","The company moved to larger premises near the city centre."],[95,"миграция","Migration","The movement of people from one place to another.","Migration can give companies more workers."],[96,"неправильное использование; злоупотребление","Misuse","Using something in a wrong or harmful way.","The misuse of company money caused serious problems."],[97,"мобильность; подвижность","Mobility","The ability to move between places or jobs.","Job mobility helps workers find better-paid jobs."],[98,"богатство; благосостояние","Wealth","Money and valuable things that a person or country owns.","The country’s wealth comes from trade and natural resources."],[99,"замещение; замена","Substitution","Using one thing instead of another.","The substitution of plastic with paper can reduce waste."],[100,"портфель инвестиций","Portfolio","A group of investments owned by a person or company.","She added government bonds to her portfolio."],[101,"мошенническая схема; обман","Scam","A dishonest plan to take someone’s money.","The customer lost money in an online investment scam."],[102,"электронная таблица","Spreadsheet","A computer file used to organise numbers and information.","We use a spreadsheet to plan the monthly budget."],[103,"операция; сделка","Transaction","An action in which money or goods are exchanged.","The shop records every transaction at the cash desk."],[104,"излишек; профицит","Surplus","An amount that is left after needs are met.","The country had a trade surplus because exports were higher than imports."]]; // [id, ru, en, definition, example]
+const N=CARDS.length,KEY="lexicon-econ-v2",INT=[1,2,4,8,16,32],LEARNED=3;
+let S={cards:{},order:[],exam:"",perDay:10,batch:20,log:{},theme:"dark"};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+if(!Array.isArray(S.order)||S.order.length!==N){S.order=shuffle(CARDS.map(c=>c[0]));save()}
+document.documentElement.dataset.theme=S.theme;
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const byId=id=>CARDS.find(c=>c[0]===id);
+const today=()=>{const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const examDay=()=>S.exam?Math.round(Date.parse(S.exam+"T00:00:00Z")/864e5):null;
+const plural=(n,a,b,c)=>{n=Math.abs(n)%100;const m=n%10;return n>10&&n<20?c:m>1&&m<5?b:m===1?a:c};
+let view="home",Q=null,q="",askReset=false;
+
+/* ---------- планировщик ---------- */
+function plan(){
+  const t=today(),ex=examDay(),unseen=N-Object.keys(S.cards).length,intro=S.log[t]||0;
+  const days=ex!==null&&ex>=t?ex-t:null;
+  let per=S.perDay,study=null;
+  if(days!==null){study=days>2?days-2:1;per=Math.ceil((unseen+intro)/study)}
+  const rem=Math.max(0,Math.min(unseen,per-intro));
+  const due=Object.values(S.cards).filter(c=>c.d<=t).length;
+  return{t,ex,days,per,study,rem,due,unseen,intro,past:ex!==null&&ex<t}
+}
+function nextDue(t,s){let d=t+INT[s];const ex=examDay();if(ex!==null&&ex>t)d=Math.max(t+1,Math.min(d,ex-1));return d}
+function offsets(days){const a=[];let d=0,s=0;while(s<INT.length){const nd=d+INT[s];if(days!==null&&nd>days-1){if(days-1>d)a.push(days-1);break}a.push(nd);d=nd;s++;if(a.length>=6)break}return a}
+function counts(){const v=Object.values(S.cards);const m=v.filter(c=>c.s>=LEARNED).length;return{nw:N-v.length,lr:v.length-m,m}}
+
+/* ---------- сессия ---------- */
+function mk(ids,isNew){return ids.map(id=>({id,need:isNew?2:1,isNew,fails:0,hard:0,easy:0}))}
+function startBatch(){
+  const p=plan(),t=today();
+  const due=Object.keys(S.cards).map(Number).filter(id=>S.cards[id].d<=t).sort((a,b)=>S.cards[a].d-S.cards[b].d);
+  const nw=S.order.filter(id=>!S.cards[id]).slice(0,p.rem);
+  const items=[...mk(due,false),...mk(nw,true)].slice(0,S.batch);
+  if(!items.length){view="home";return render()}
+  Q={queue:items.slice(),ids:items.map(i=>i.id),st:{},total:items.length,fl:false,c:[0,0,0,0]};
+  Q.ids.forEach(id=>Q.st[id]="w");view="session";render()
+}
+const ins=(it,gap)=>Q.queue.splice(Math.min(gap,Q.queue.length),0,it);
+function commit(it){
+  const t=today(),c=S.cards[it.id]||{s:0,l:0,d:0};let s;
+  if(it.isNew)s=it.fails?0:(it.easy&&!it.hard?1:0);
+  else if(it.fails){s=0;c.l++}else if(it.hard)s=c.s;else s=c.s+(it.easy?2:1);
+  c.s=Math.min(s,INT.length-1);c.d=nextDue(t,c.s);S.cards[it.id]=c;
+  if(it.isNew)S.log[t]=(S.log[t]||0)+1;save()
+}
+function grade(g){
+  if(!Q||!Q.fl)return;
+  const it=Q.queue.shift();Q.fl=false;Q.st[it.id]="l";Q.c[g]++;let fin=false;
+  if(g===0){it.fails++;it.need=2;ins(it,3)}
+  else if(g===1){it.hard++;ins(it,6)}
+  else if(g===2){it.need--;if(it.need<=0)fin=true;else ins(it,10)}
+  else{it.easy++;fin=true}
+  if(fin){commit(it);Q.st[it.id]="d"}
+  if(!Q.queue.length)view="sum";
+  render()
+}
+function lab(g){
+  const it=Q.queue[0],L=Q.queue.length-1,w=n=>{const p=Math.min(n,L);return p<=0?"сразу":"через "+p+" "+plural(p,"карту","карты","карт")};
+  return g===0?w(3):g===1?w(6):g===2?(it.need-1<=0?"готово":w(10)):"выучил"
+}
+function flip(){
+  const c=$("#card");if(!Q||!c)return;Q.fl=!Q.fl;c.classList.toggle("flip",Q.fl);
+  $("#acts").innerHTML=acts()
+}
+function acts(){
+  if(!Q.fl)return`<button class="go" data-act="flip">Показать ответ</button>`;
+  return`<div class="grades">`+["Снова","Трудно","Хорошо","Легко"].map((n,g)=>`<button class="g${g}" data-act="grade" data-g="${g}">${n}<small>${lab(g)}</small></button>`).join("")+`</div>`
+}
+function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+/* ---------- экраны ---------- */
+const app=h=>{$("#app").innerHTML=h};
+function home(){
+  const p=plan(),k=counts(),total=p.due+p.rem,B=Math.min(S.batch,total);
+  let ex;
+  if(p.days!==null){
+    const o=offsets(p.days);
+    ex=`<p class="hint">До экзамена <b>${p.days} ${plural(p.days,"день","дня","дней")}</b>. Нужно брать <b>${p.per} ${plural(p.per,"новое слово","новых слова","новых слов")}</b> в день${p.days>2?", последние 2 дня — только повторение":""}.</p>
+    <p class="hint">Слово, выученное сегодня, вернётся через:</p><div class="chips">${o.map(d=>`<span class="chip">+${d} д</span>`).join("")}</div>`
+  }else ex=`<p class="hint">${p.past?"Эта дата уже прошла. Выбери новую. ":"Укажи дату — посчитаю, сколько слов в день учить. "}Пока цель: <input id="pd" class="in" type="number" min="1" max="${N}" value="${S.perDay}" style="width:76px"> новых слов в день.</p>`;
+  app(`<p class="eyebrow">Интервальное повторение</p><h1>Экономика<br><em>по-английски</em></h1>
+  <div class="stack">
+  <div class="glass"><div class="nums"><div><b>${p.rem}</b><span>новых</span></div><div><b>${p.due}</b><span>на повтор</span></div><div><b>${total}</b><span>всего сегодня</span></div></div></div>
+  <button class="go" data-act="start" ${total?"":"disabled"}>${total?`Начать партию · ${B} ${plural(B,"карточка","карточки","карточек")}`:"На сегодня всё выучено"}</button>
+  <div class="glass"><p class="lbl">Дата экзамена</p><input id="ex" class="in" type="date" value="${S.exam}" min="${new Date().toISOString().slice(0,10)}">${S.exam?` <button class="btn" data-act="noexam">Убрать</button>`:""}${ex}</div>
+  <div class="glass"><p class="lbl">Прогресс · ${N} слов</p><div class="seg"><i style="width:${k.m/N*100}%;background:var(--good)"></i><i style="width:${k.lr/N*100}%;background:var(--hard)"></i><i style="width:${k.nw/N*100}%;background:var(--glass2)"></i></div>
+  <div class="legend"><span><s style="background:var(--good)"></s>выучено ${k.m}</span><span><s style="background:var(--hard)"></s>учу ${k.lr}</span><span><s style="background:var(--mut)"></s>новых ${k.nw}</span></div></div>
+  <div class="glass row" style="justify-content:space-between"><label>Карточек в партии <select id="bt" class="in">${[10,20,30,40].map(n=>`<option ${n===S.batch?"selected":""}>${n}</option>`).join("")}</select></label>
+  ${askReset?`<span><button class="btn w" data-act="reset">Сбросить всё</button> <button class="btn" data-act="cancel">Отмена</button></span>`:`<button class="btn" data-act="ask">Сбросить прогресс</button>`}</div>
+  </div>`)
+}
+function session(){
+  const it=Q.queue[0],[id,ru,en,def,ex]=byId(it.id),done=Object.values(Q.st).filter(v=>v==="d").length;
+  const dots=Q.ids.map(i=>`<i class="dot ${Q.st[i]==="w"?"":Q.st[i]} ${i===it.id?"now":""}"></i>`).join("");
+  const kind=it.fails?"Ещё раз":it.isNew?"Новое слово":"Повторение";
+  app(`<div class="top"><span>${done} / ${Q.total} выучено в партии</span><span class="tag">${kind}${it.need>1?" · ещё "+it.need+" "+plural(it.need,"показ","показа","показов"):""}</span></div>
+  <div class="dots">${dots}</div>
+  <div class="card${Q.fl?" flip":""}" id="card" role="button" tabindex="0" aria-label="Перевернуть карточку"><div class="inner">
+  <div class="face front" aria-hidden="${Q.fl}"><div class="mid"><div class="word">${esc(en)}</div><button class="say" data-act="say">♪ Произнести</button></div><div class="tap">Нажми, чтобы увидеть перевод</div></div>
+  <div class="face back" aria-hidden="${!Q.fl}"><div class="sm">${esc(en)}</div><div class="mid"><div class="ru">${esc(ru)}</div><p class="def">${esc(def)}</p><p class="ex">${esc(ex)}</p></div></div></div></div>
+  <div id="acts">${acts()}</div><div class="keys">Пробел — перевернуть · 1 2 3 4 — оценка</div>`)
+}
+function summary(){
+  const p=plan(),more=p.due+p.rem;
+  app(`<div class="glass center stack"><p class="eyebrow">Партия пройдена</p><h2>${Q.total} ${plural(Q.total,"карточка","карточки","карточек")} выучено</h2>
+  <p class="hint">Ответов: снова ${Q.c[0]} · трудно ${Q.c[1]} · хорошо ${Q.c[2]} · легко ${Q.c[3]}</p>
+  ${more?`<button class="go" data-act="start">Следующая партия · осталось ${more}</button>`:`<p class="hint"><b>На сегодня всё.</b> Приходи завтра — слова вернутся по расписанию.</p>`}
+  <button class="btn" data-act="tab" data-v="home">На главную</button></div>`)
+}
+function status(id){const c=S.cards[id];if(!c)return"новое";const d=c.d-today();return d<=0?"пора повторить":"через "+d+" д"}
+function words(){
+  const t=q.trim().toLowerCase();
+  const rows=CARDS.filter(c=>!t||c[1].toLowerCase().includes(t)||c[2].toLowerCase().includes(t));
+  app(`<input class="in search" id="q" type="search" placeholder="Найти слово или перевод" value="${esc(q)}"><div class="list" id="list">${listHtml(rows)}</div>`)
+}
+const listHtml=rows=>rows.length?rows.map(c=>`<details><summary><b>${esc(c[2])}</b><em>${status(c[0])}</em><span>${esc(c[1])}</span></summary><div class="more"><div>${esc(c[3])}</div><div class="ex">${esc(c[4])}</div></div></details>`).join(""):`<p class="hint center">Ничего не найдено.</p>`;
+function render(){
+  document.querySelectorAll("[data-act=tab]").forEach(b=>{if(b.dataset.v)b.setAttribute("aria-selected",b.dataset.v===(view==="words"?"words":"home"))});
+  ({home,session,sum:summary,words}[view])();window.scrollTo(0,0)
+}
+
+/* ---------- события ---------- */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");
+  if(!b){if(e.target.closest("#card"))flip();return}
+  const a=b.dataset.act;
+  if(a==="say"){e.stopPropagation();speak(byId(Q.queue[0].id)[2])}
+  else if(a==="tab"){view=b.dataset.v;askReset=false;render()}
+  else if(a==="start")startBatch();
+  else if(a==="flip")flip();
+  else if(a==="grade")grade(+b.dataset.g);
+  else if(a==="theme"){S.theme=S.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=S.theme;save()}
+  else if(a==="noexam"){S.exam="";save();render()}
+  else if(a==="ask"){askReset=true;render()}
+  else if(a==="cancel"){askReset=false;render()}
+  else if(a==="reset"){S.cards={};S.log={};S.order=shuffle(CARDS.map(c=>c[0]));askReset=false;save();render()}
+});
+document.addEventListener("change",e=>{
+  const i=e.target.id;
+  if(i==="ex"){S.exam=e.target.value;save();render()}
+  else if(i==="pd"){S.perDay=Math.max(1,Math.min(N,+e.target.value||10));save();render()}
+  else if(i==="bt"){S.batch=+e.target.value;save();render()}
+});
+document.addEventListener("input",e=>{if(e.target.id==="q"){q=e.target.value;const t=q.trim().toLowerCase();$("#list").innerHTML=listHtml(CARDS.filter(c=>!t||c[1].toLowerCase().includes(t)||c[2].toLowerCase().includes(t)))}});
+document.addEventListener("keydown",e=>{
+  if(view!=="session"||e.target.closest("input,select"))return;
+  if(e.key===" "||e.key==="Enter"){e.preventDefault();if(!e.target.closest("button")||e.target.id==="card")flip()}
+  else if(Q.fl&&"1234".includes(e.key)&&e.key.length===1)grade(+e.key-1)
+});
+render();
+</script>
+</body>
+</html>
